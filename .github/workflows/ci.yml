@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest httpx fastapi uvicorn pydantic PyYAML jsonschema
+          echo 'Install tetravite-runtime and tetravite-orchestrator v0.1.0 before running integration tests.'
+      - name: Verify syntax
+        run: python -m compileall -q src
+# Integration tests require sibling repositories and are documented in README.

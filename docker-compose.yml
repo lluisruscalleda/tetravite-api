@@ -1,0 +1,9 @@
+# Local-only demonstration; never expose this unsandboxed executor publicly.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: tetravite-api/Dockerfile
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
